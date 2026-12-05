@@ -26,7 +26,7 @@ The **design tree** is the model of the subject: decisions with decisions hangin
 
 Inside a round, every question has a fixed format: numbered and titled behind a `❓`, then an explicit question ending in a question mark, then the agent's recommended answer alone on a `➡️` line. For a yes/no question, "yes" accepts the recommendation. For multiple choice, the recommendation names the option. This format lets you answer a round by number ("1 yes, 2 the second option, 3 no, here's why") instead of by quoting questions back.
 
-Facts are the skill's own job. When a frontier question needs something the [environment](https://www.aihero.dev/ai-coding-dictionary/environment) can settle, the agent dispatches a [sub-agent](https://www.aihero.dev/ai-coding-dictionary/subagent) to find out rather than asking you. The round does not wait for that research. Only the questions that depend on it wait.
+Facts are the skill's own job. When a frontier question needs something the [environment](https://www.aihero.dev/ai-coding-dictionary/environment) can settle, the agent dispatches a [sub-agent](https://www.aihero.dev/ai-coding-dictionary/subagent) to find out rather than asking you.
 
 Decisions already settled by your earlier answers, the codebase, or an obvious default appear under **Assumed (override if wrong)**, without individual approval requests. You can veto any assumption. Choices with meaningful tradeoffs or unclear preferences still require your answer. The session ends when the frontier is empty and nothing remains silently assumed. The agent then waits for you to confirm a shared understanding before it acts on what you agreed.
 
@@ -80,7 +80,6 @@ This is a real bug, still unfixed, and users report it across [harnesses](https:
 - Nothing in a round needs another question in the same round answered first.
 - Later rounds ask things the first round could not have asked.
 - It goes and looks facts up (reading files, dispatching a sub-agent) rather than asking you something it could have found out.
-- Research running in the background does not stall the round; only the questions that depend on it wait.
 - It stops at the end and asks you to confirm the understanding is shared, instead of starting work.
 - Obvious defaults are listed as assumptions you can override, without a separate confirmation for each one.
 
